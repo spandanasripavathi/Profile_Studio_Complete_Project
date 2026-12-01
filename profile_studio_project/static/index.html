@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Profile Studio — Create your presence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" data-page="dashboard"><span class="brand-mark">P</span><span>profile<span class="brand-light">studio</span><small>YOUR PEOPLE, BEAUTIFULLY</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="nav">
+      <button class="nav-link active" data-page="dashboard"><span class="nav-icon">◫</span> Overview</button>
+      <button class="nav-link" data-page="profiles"><span class="nav-icon">▦</span> All profiles <span class="nav-count" id="navCount">0</span></button>
+      <button class="nav-link" data-page="create"><span class="nav-icon">＋</span> Create profile</button>
+    </nav>
+    <div class="side-label side-label-spaced">TOOLS</div>
+    <nav class="nav">
+      <button class="nav-link" id="exportAll"><span class="nav-icon">⇩</span> Export data</button>
+      <button class="nav-link" id="themeToggle"><span class="nav-icon">◐</span> Switch appearance</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="help-card"><div class="help-spark">✦</div><strong>Make a great first impression.</strong><p>Build a profile that tells your story.</p><button data-page="create" class="help-button">Create a profile <span>→</span></button></div>
+      <div class="user-mini"><div class="mini-avatar">PS</div><div><strong>Profile Studio</strong><small>Personal workspace</small></div><span class="online-dot"></span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+      <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="crumb">Overview</strong></div>
+      <div class="top-actions"><span class="server-status"><i></i> Backend connected</span><button class="icon-button" id="topTheme" aria-label="Toggle theme">◐</button><button class="top-avatar">PS</button></div>
+    </header>
+    <div class="page-wrap">
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row"><div><div class="eyebrow">YOUR CREATIVE WORKSPACE</div><h1>Good things start with <span class="gradient-text">a profile.</span></h1><p class="subheading">Create, organize and showcase people in one beautiful place.</p></div><button class="primary-button" data-page="create"><span>＋</span> Create new profile</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total profiles</span><span class="stat-icon purple">▦</span></div><div class="stat-number" id="statTotal">0</div><div class="stat-foot"><span class="stat-dot purple-dot"></span> Profiles saved in your workspace</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Categories</span><span class="stat-icon orange">◇</span></div><div class="stat-number" id="statCategories">0</div><div class="stat-foot">Organize people your way</div></article>
+          <article class="stat-card"><div class="stat-top"><span>With a photo</span><span class="stat-icon green">◎</span></div><div class="stat-number" id="statPhotos">0</div><div class="stat-foot">Make profiles more personal</div></article>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">QUICK ACCESS</div><h2>Recently created</h2></div><button class="text-button" data-page="profiles">View all profiles <span>→</span></button></div>
+        <div class="profile-grid" id="recentGrid"></div>
+        <div class="empty-state" id="dashboardEmpty"><div class="empty-illustration">✦</div><h3>Your workspace is ready</h3><p>Create your first profile and it will appear here.</p><button class="primary-button" data-page="create">Create your first profile <span>→</span></button></div>
+        <div class="bottom-banner"><div class="banner-orb">✧</div><div><strong>A little detail makes a big difference.</strong><p>Add skills, a short bio and links to make every profile stand out.</p></div><button data-page="create" class="banner-link">Build a profile →</button></div>
+      </section>
+
+      <section class="page" id="page-profiles">
+        <div class="page-title-row"><div><div class="eyebrow">YOUR COLLECTION</div><h1>All profiles</h1><p class="subheading">Every introduction, all in one place.</p></div><button class="primary-button" data-page="create">＋ Add profile</button></div>
+        <div class="toolbar"><div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search name, role or skill..."></div><select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option></select><span class="result-count" id="resultCount">0 profiles</span></div>
+        <div class="profile-grid" id="allGrid"></div>
+        <div class="empty-state" id="profilesEmpty"><div class="empty-illustration">⌕</div><h3>No profiles found</h3><p>Try another search or create a new profile.</p><button class="outline-button" data-page="create">Create profile</button></div>
+      </section>
+
+      <section class="page" id="page-create">
+        <div class="page-title-row"><div><div class="eyebrow" id="formEyebrow">MAKE IT PERSONAL</div><h1 id="formTitle">Create a profile</h1><p class="subheading">A few details are all it takes to make a great introduction.</p></div><button class="back-button" data-page="profiles">← Back to profiles</button></div>
+        <div class="editor-layout">
+          <form class="editor-card" id="profileForm">
+            <div class="form-section-title"><span class="step-number">01</span><div><h3>Basic information</h3><p>Start with the essentials.</p></div></div>
+            <div class="form-grid">
+              <label class="field full"><span>Full name <b>*</b></span><input name="name" id="name" maxlength="80" placeholder="e.g. Alex Johnson" required><small class="field-error" id="nameError"></small></label>
+              <label class="field"><span>Professional title</span><input name="role" id="role" placeholder="e.g. Frontend Developer"></label>
+              <label class="field"><span>Category</span><select name="category" id="category"><option>Technology</option><option>Design</option><option>Business</option><option>Education</option><option>Creative</option><option>General</option></select></label>
+              <label class="field full"><span>Short bio</span><textarea name="bio" id="bio" rows="4" maxlength="600" placeholder="Tell people what you do, what you love and what you're working on..."></textarea><small class="char-count"><span id="bioCount">0</span>/600</small></label>
+            </div>
+            <div class="form-divider"></div>
+            <div class="form-section-title"><span class="step-number">02</span><div><h3>Contact & links</h3><p>Let people know where to find you.</p></div></div>
+            <div class="form-grid">
+              <label class="field"><span>Email address</span><input type="email" name="email" id="email" placeholder="hello@example.com"></label>
+              <label class="field"><span>Location</span><input name="location" id="location" placeholder="Hyderabad, India"></label>
+              <label class="field"><span>Portfolio / Website</span><input name="website" id="website" placeholder="https://yourwebsite.com"></label>
+              <label class="field"><span>LinkedIn URL</span><input name="linkedin" id="linkedin" placeholder="linkedin.com/in/username"></label>
+              <label class="field full"><span>GitHub URL</span><input name="github" id="github" placeholder="github.com/username"></label>
+            </div>
+            <div class="form-divider"></div>
+            <div class="form-section-title"><span class="step-number">03</span><div><h3>Photo & skills</h3><p>Add personality and strengths.</p></div></div>
+            <div class="form-grid">
+              <div class="field full"><span>Profile image</span><div class="upload-row"><label class="upload-box" for="imageFile"><span>⇧</span><strong>Upload a photo</strong><small>PNG, JPG, WEBP · Max 5 MB</small><input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/gif"></label><div class="or-divider">OR</div><label class="field url-field"><span>Image URL</span><input name="image" id="image" placeholder="https://..."></label></div></div>
+              <label class="field full"><span>Skills <small class="inline-hint">Separate with commas</small></span><input name="skills" id="skills" placeholder="Python, UI Design, Communication..."></label>
+              <div class="field full"><span>Card accent</span><div class="color-options"><label><input type="radio" name="accent" value="#7567f8" checked><i style="--swatch:#7567f8"></i></label><label><input type="radio" name="accent" value="#17a98b"><i style="--swatch:#17a98b"></i></label><label><input type="radio" name="accent" value="#f18b54"><i style="--swatch:#f18b54"></i></label><label><input type="radio" name="accent" value="#e05c91"><i style="--swatch:#e05c91"></i></label><label><input type="radio" name="accent" value="#438bd8"><i style="--swatch:#438bd8"></i></label></div></div>
+            </div>
+            <div class="form-actions"><button type="button" class="outline-button" id="resetForm">Clear form</button><button type="submit" class="primary-button" id="saveButton">Save profile <span>→</span></button></div>
+          </form>
+          <aside class="preview-panel"><div class="preview-label"><span class="live-dot"></span> LIVE PREVIEW <span>UPDATING</span></div><div class="preview-card" id="livePreview"><div class="preview-cover"></div><div class="preview-content"><div class="preview-avatar" id="previewAvatar">A</div><div class="preview-name" id="previewName">Your name</div><div class="preview-role" id="previewRole">Your professional title</div><p id="previewBio">Your short introduction will appear here. Share a little about yourself.</p><div class="preview-skills" id="previewSkills"><span>Your skills</span></div><div class="preview-preview-footer"><span>✉ hello@example.com</span><span>✦</span></div></div></div><p class="preview-note">This is an instant preview of your profile card.</p></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-detail">
+        <div class="page-title-row"><div><div class="eyebrow">PROFILE SPOTLIGHT</div><h1>Profile details</h1><p class="subheading">A closer look at this profile.</p></div><button class="back-button" data-page="profiles">← All profiles</button></div>
+        <div id="detailContent"></div>
+      </section>
+    </div>
+    <footer class="footer"><span>© 2026 Profile Studio</span><span>Made to make introductions memorable <b>✦</b></span></footer>
+  </main>
+</div>
+<div class="toast-region" id="toastRegion" aria-live="polite"></div>
+<div class="modal-backdrop" id="confirmModal"><div class="confirm-box"><div class="confirm-icon">!</div><h3>Delete this profile?</h3><p>This action can't be undone. The profile will be permanently removed.</p><div class="confirm-actions"><button class="outline-button" id="cancelDelete">Keep profile</button><button class="danger-button" id="confirmDelete">Delete profile</button></div></div></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
